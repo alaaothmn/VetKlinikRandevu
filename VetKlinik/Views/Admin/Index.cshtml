@@ -1,0 +1,49 @@
+﻿@model VetKlinik.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<h1 class="h3 mb-4">Yönetim Paneli</h1>
+
+<div class="row g-3">
+    <div class="col-sm-6 col-lg-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.HizmetSayisi</div>
+                <div class="text-muted">Hizmet</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.VeterinerSayisi</div>
+                <div class="text-muted">Veteriner Hekim</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.UyeSayisi</div>
+                <div class="text-muted">Üye (Hayvan Sahibi)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.HayvanSayisi</div>
+                <div class="text-muted">Kayıtlı Evcil Hayvan</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="card text-center h-100 border-warning">
+            <div class="card-body">
+                <div class="display-6">@Model.BekleyenRandevuSayisi</div>
+                <div class="text-muted">Onay Bekleyen Randevu</div>
+            </div>
+        </div>
+    </div>
+</div>

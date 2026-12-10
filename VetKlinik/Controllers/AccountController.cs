@@ -89,6 +89,11 @@ public class AccountController : Controller
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return Redirect(returnUrl);
 
+            // Admin doğrudan yönetim paneline gider
+            var kullanici = await _userManager.FindByEmailAsync(model.Email);
+            if (kullanici != null && await _userManager.IsInRoleAsync(kullanici, Roller.Admin))
+                return RedirectToAction("Index", "Admin");
+
             return RedirectToAction("Index", "Home");
         }
 
