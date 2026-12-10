@@ -10,3 +10,17 @@ public enum RandevuDurumu
     [Display(Name = "Tamamlandı")] Tamamlandi = 3,
     [Display(Name = "İptal Edildi")] IptalEdildi = 4
 }
+
+public static class RandevuDurumuExtensions
+{
+    // Ekranda ve API cevabında gösterilecek Türkçe ad
+    public static string Adi(this RandevuDurumu durum) => durum switch
+    {
+        RandevuDurumu.Bekliyor => "Bekliyor",
+        RandevuDurumu.Onaylandi => "Onaylandı",
+        RandevuDurumu.Reddedildi => "Reddedildi",
+        RandevuDurumu.Tamamlandi => "Tamamlandı",
+        RandevuDurumu.IptalEdildi => "İptal Edildi",
+        _ => durum.ToString()
+    };
+}
