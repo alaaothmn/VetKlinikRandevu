@@ -1,0 +1,28 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using VetKlinik.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var kullanici = await UserManager.GetUserAsync(User);
+        <li class="nav-item">
+            <span class="navbar-text me-3">Merhaba, @(kullanici?.AdSoyad ?? User.Identity?.Name)</span>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-secondary btn-sm">Çıkış</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Giriş</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Üye Ol</a>
+        </li>
+    }
+</ul>
