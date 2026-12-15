@@ -13,7 +13,10 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(connectionString));
+
+// İş kuralları tek yerde: MVC, REST API ve MCP bu servisleri ortak kullanacak
 builder.Services.AddScoped<IRandevuService, RandevuService>();
+builder.Services.AddScoped<IAsiService, AsiService>();
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {
