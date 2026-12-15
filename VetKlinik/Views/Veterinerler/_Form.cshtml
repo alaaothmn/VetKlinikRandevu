@@ -1,0 +1,56 @@
+﻿@model VetKlinik.ViewModels.VeterinerFormViewModel
+
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="AdSoyad" class="form-label"></label>
+    <input asp-for="AdSoyad" class="form-control" />
+    <span asp-validation-for="AdSoyad" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Telefon" class="form-label"></label>
+    <input asp-for="Telefon" class="form-control" />
+    <span asp-validation-for="Telefon" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Aciklama" class="form-label"></label>
+    <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Aciklama" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="fw-semibold mb-2">Verdiği Hizmetler</div>
+        @for (var i = 0; i < Model.Hizmetler.Count; i++)
+        {
+            <div class="form-check">
+                <input type="hidden" asp-for="Hizmetler[i].Id" />
+                <input type="hidden" asp-for="Hizmetler[i].Ad" />
+                <input asp-for="Hizmetler[i].Secili" class="form-check-input" />
+                <label asp-for="Hizmetler[i].Secili" class="form-check-label">@Model.Hizmetler[i].Ad</label>
+            </div>
+        }
+        <span asp-validation-for="Hizmetler" class="text-danger d-block"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="fw-semibold mb-2">Uzmanlık Alanları</div>
+        @for (var i = 0; i < Model.UzmanlikAlanlari.Count; i++)
+        {
+            <div class="form-check">
+                <input type="hidden" asp-for="UzmanlikAlanlari[i].Id" />
+                <input type="hidden" asp-for="UzmanlikAlanlari[i].Ad" />
+                <input asp-for="UzmanlikAlanlari[i].Secili" class="form-check-input" />
+                <label asp-for="UzmanlikAlanlari[i].Secili" class="form-check-label">@Model.UzmanlikAlanlari[i].Ad</label>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="form-check mb-3">
+    <input asp-for="Aktif" class="form-check-input" />
+    <label asp-for="Aktif" class="form-check-label"></label>
+    <div class="form-text">Pasif hekime yeni randevu verilmez. Mevcut randevular etkilenmez.</div>
+</div>
