@@ -1,4 +1,6 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Data;
 using VetKlinik.Models;
@@ -6,7 +8,17 @@ using VetKlinik.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Model bağlama hata mesajları Türkçe
+    var mesajlar = options.ModelBindingMessageProvider;
+    mesajlar.SetValueMustBeANumberAccessor(alan => $"{alan} alanı için geçerli bir sayı giriniz.");
+    mesajlar.SetAttemptedValueIsInvalidAccessor((deger, alan) => $"'{deger}' değeri {alan} alanı için geçerli değil.");
+    mesajlar.SetValueIsInvalidAccessor(deger => $"'{deger}' değeri geçerli değil.");
+    mesajlar.SetMissingBindRequiredValueAccessor(alan => $"{alan} alanı için bir değer girilmelidir.");
+    mesajlar.SetValueMustNotBeNullAccessor(alan => $"{alan} alanı zorunludur.");
+    mesajlar.SetUnknownValueIsInvalidAccessor(alan => $"{alan} alanı için geçersiz bir değer girildi.");
+});
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("DefaultConnection bağlantı dizesi bulunamadı.");
@@ -50,6 +62,16 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Sayı ve tarih biçimleri her zaman Türkçe (ondalık ayracı virgül)
+var turkce = new CultureInfo("tr-TR");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(turkce),
+    SupportedCultures = new List<CultureInfo> { turkce },
+    SupportedUICultures = new List<CultureInfo> { turkce }
+});
+
 app.UseRouting();
 
 app.UseAuthentication();   // Önce kimlik doğrulama,
