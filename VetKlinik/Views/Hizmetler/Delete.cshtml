@@ -1,0 +1,37 @@
+﻿@@model VetKlinik.ViewModels.HizmetListeSatiri
+@{
+    ViewData["Title"] = "Hizmeti Sil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1 class="h3 mb-4">Hizmeti Sil</h1>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h5">@Model.Ad</h2>
+                <div class="text-muted">@Model.SureDakika dk &middot; @Model.Ucret.ToString("N2") ₺</div>
+            </div>
+        </div>
+
+        @if (Model.RandevuSayisi > 0)
+        {
+            <div class="alert alert-warning">
+                Bu hizmetin <strong>@Model.RandevuSayisi</strong> randevusu olduğu için silinemez.
+                Hizmeti kullanıma kapatmak için düzenleyip <strong>Aktif</strong> kutusunun işaretini kaldırın.
+            </div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Geri Dön</a>
+        }
+        else
+        {
+            <div class="alert alert-danger">
+                Bu hizmet kalıcı olarak silinecek. Bu işlem geri alınamaz.
+            </div>
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+            </form>
+        }
+    </div>
+</div>

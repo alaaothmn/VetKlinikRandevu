@@ -1,0 +1,64 @@
+﻿@model List<VetKlinik.ViewModels.HizmetListeSatiri>
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Hizmetler</h1>
+    <a asp-action="Create" class="btn btn-primary">Yeni Hizmet</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Henüz tanımlı hizmet yok.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Hizmet</th>
+                    <th>Süre</th>
+                    <th class="text-end">Ücret</th>
+                    <th class="text-center">Veteriner</th>
+                    <th class="text-center">Randevu</th>
+                    <th>Durum</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">@h.Ad</div>
+                            @if (!string.IsNullOrEmpty(h.Aciklama))
+                            {
+                                <div class="small text-muted">@h.Aciklama</div>
+                            }
+                        </td>
+                        <td>@h.SureDakika dk</td>
+                        <td class="text-end">@h.Ucret.ToString("N2") ₺</td>
+                        <td class="text-center">@h.VeterinerSayisi</td>
+                        <td class="text-center">@h.RandevuSayisi</td>
+                        <td>
+                            @if (h.Aktif)
+                            {
+                                <span class="badge bg-success">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Pasif</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
