@@ -152,6 +152,9 @@ public static class SeedData
         }
 
         await context.SaveChangesAsync();
+
+        // Demo randevuları ve ikinci evcil hayvan
+        await DemoVeriSeed.EkleAsync(context);
     }
 
     // Kullanıcı varsa onu döndürür, yoksa oluşturup role ekler
