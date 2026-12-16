@@ -75,6 +75,7 @@ else
                             }
                         </td>
                         <td class="text-end text-nowrap">
+                            <a asp-controller="Musaitlikler" asp-action="Index" asp-route-veterinerId="@v.Id" class="btn btn-sm btn-outline-success">Müsaitlik</a>
                             <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
                             <a asp-action="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger">Sil</a>
                         </td>

@@ -29,10 +29,28 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">Yönetim Paneli</a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Klinik" asp-action="Edit">Klinik</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Hayvanlar" asp-action="Index">Evcil Hayvanlar</a>
+                            </li>
+                        }
+                        @if (User.IsInRole(Roller.Veteriner))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Musaitlikler" asp-action="Index">Müsaitliklerim</a>
+                            </li>
+                        }
+                        @if (User.IsInRole(Roller.Uye))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Hayvanlar" asp-action="Index">Hayvanlarım</a>
                             </li>
                         }
                     </ul>

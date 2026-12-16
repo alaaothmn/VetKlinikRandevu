@@ -1,0 +1,44 @@
+﻿@model VetKlinik.ViewModels.HayvanListeSatiri
+@{
+    ViewData["Title"] = "Hayvanı Sil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1 class="h3 mb-4">Hayvanı Sil</h1>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h5">@Model.Ad</h2>
+                <div class="text-muted">@Model.Tur &middot; @Model.Irk</div>
+            </div>
+        </div>
+
+        @if (Model.RandevuSayisi > 0)
+        {
+            <div class="alert alert-warning">
+                <strong>@Model.Ad</strong> için <strong>@Model.RandevuSayisi</strong> randevu kaydı bulunduğu için silinemez.
+            </div>
+            <a asp-action="Index" class="btn btn-outline-secondary">Geri Dön</a>
+        }
+        else
+        {
+            <div class="alert alert-danger">
+                Bu hayvan ve
+                @if (Model.AsiSayisi > 0)
+                {
+                    <strong>@Model.AsiSayisi aşı kaydı</strong>
+                }
+                else
+                {
+                    <span>(varsa) aşı kayıtları</span>
+                }
+                kalıcı olarak silinecek. Bu işlem geri alınamaz.
+            </div>
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+            </form>
+        }
+    </div>
+</div>

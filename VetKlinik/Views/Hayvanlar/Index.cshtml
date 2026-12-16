@@ -1,0 +1,73 @@
+﻿@model List<VetKlinik.ViewModels.HayvanListeSatiri>
+@{
+    var adminMi = User.IsInRole(Roller.Admin);
+    ViewData["Title"] = adminMi ? "Evcil Hayvanlar" : "Hayvanlarım";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-primary">Yeni Hayvan</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Henüz kayıtlı evcil hayvan yok.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Hayvan</th>
+                    <th>Tür / Irk</th>
+                    <th>Yaş</th>
+                    <th class="text-end">Kilo</th>
+                    @if (adminMi)
+                    {
+                        <th>Sahibi</th>
+                    }
+                    <th class="text-center">Randevu</th>
+                    <th class="text-center">Aşı</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                @if (!string.IsNullOrEmpty(h.FotografYolu))
+                                {
+                                    <img src="@Url.Content("~/" + h.FotografYolu)" alt="@h.Ad fotoğrafı"
+                                         class="rounded-circle me-2" style="width:48px;height:48px;object-fit:cover;" />
+                                }
+                                else
+                                {
+                                    <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-2"
+                                         style="width:48px;height:48px;" aria-hidden="true">@h.Ad.Substring(0, 1).ToUpper()</div>
+                                }
+                                <a asp-action="Details" asp-route-id="@h.Id" class="fw-semibold text-decoration-none">@h.Ad</a>
+                            </div>
+                        </td>
+                        <td>@h.Tur<div class="small text-muted">@h.Irk</div></td>
+                        <td>@VetKlinik.ViewModels.HayvanYardimci.YasMetni(h.DogumTarihi)</td>
+                        <td class="text-end">@h.Kilo.ToString("0.##") kg</td>
+                        @if (adminMi)
+                        {
+                            <td>@h.SahipAdSoyad</td>
+                        }
+                        <td class="text-center">@h.RandevuSayisi</td>
+                        <td class="text-center">@h.AsiSayisi</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Details" asp-route-id="@h.Id" class="btn btn-sm btn-outline-secondary">Detay</a>
+                            <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

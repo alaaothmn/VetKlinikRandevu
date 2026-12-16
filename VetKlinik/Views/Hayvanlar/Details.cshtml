@@ -1,0 +1,126 @@
+﻿@model VetKlinik.ViewModels.HayvanDetayViewModel
+@{
+    ViewData["Title"] = Model.Ad;
+    var adminMi = User.IsInRole(Roller.Admin);
+    var bugun = DateOnly.FromDateTime(DateTime.Today);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@Model.Ad</h1>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Listeye Dön</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card">
+            @if (!string.IsNullOrEmpty(Model.FotografYolu))
+            {
+                <img src="@Url.Content("~/" + Model.FotografYolu)" alt="@Model.Ad fotoğrafı" class="card-img-top"
+                     style="max-height:320px;object-fit:cover;" />
+            }
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5">Tür</dt>
+                    <dd class="col-7">@Model.Tur</dd>
+                    <dt class="col-5">Irk</dt>
+                    <dd class="col-7">@Model.Irk</dd>
+                    <dt class="col-5">Doğum</dt>
+                    <dd class="col-7">@Model.DogumTarihi.ToString("dd.MM.yyyy")</dd>
+                    <dt class="col-5">Yaş</dt>
+                    <dd class="col-7">@VetKlinik.ViewModels.HayvanYardimci.YasMetni(Model.DogumTarihi)</dd>
+                    <dt class="col-5">Kilo</dt>
+                    <dd class="col-7">@Model.Kilo.ToString("0.##") kg</dd>
+                    @if (adminMi)
+                    {
+                        <dt class="col-5">Sahibi</dt>
+                        <dd class="col-7">@Model.SahipAdSoyad<div class="small text-muted">@Model.SahipEposta</div></dd>
+                    }
+                    <dt class="col-5">Randevu</dt>
+                    <dd class="col-7 mb-0">@Model.RandevuSayisi</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <h2 class="h5">Aşı Takvimi</h2>
+
+        @if (Model.Takvim == null)
+        {
+            <div class="alert alert-warning">@(Model.TakvimHatasi ?? "Aşı takvimi yüklenemedi.")</div>
+        }
+        else
+        {
+            var t = Model.Takvim;
+
+            @if (t.SiradakiAsi != null)
+            {
+                <div class="alert alert-info">
+                    <strong>Sıradaki aşı:</strong> @t.SiradakiAsi.AsiAdi &mdash;
+                    @t.SiradakiAsi.SonrakiDozTarihi!.Value.ToString("dd.MM.yyyy")
+                    (@t.SiradakiAsi.KalanGun gün kaldı)
+                </div>
+            }
+            else if (t.Gecmis.Count > 0)
+            {
+                <div class="alert alert-secondary">Yaklaşan bir aşı bulunmuyor.</div>
+            }
+
+            @foreach (var g in t.Gecikmis)
+            {
+                <div class="alert alert-danger">
+                    <strong>Gecikmiş:</strong> @g.AsiAdi &mdash; son doz tarihi
+                    @g.SonrakiDozTarihi!.Value.ToString("dd.MM.yyyy") (@(-g.KalanGun) gün geçti)
+                </div>
+            }
+
+            @if (t.Gecmis.Count == 0)
+            {
+                <div class="alert alert-secondary">Bu hayvan için kayıtlı aşı yok.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead>
+                            <tr>
+                                <th>Aşı</th>
+                                <th>Yapıldığı Tarih</th>
+                                <th>Sonraki Doz</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var a in t.Gecmis)
+                            {
+                                <tr>
+                                    <td>@a.AsiAdi</td>
+                                    <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                                    <td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+                                    <td>
+                                        @if (a.Durum == "Gecikmiş")
+                                        {
+                                            <span class="badge bg-danger">Gecikmiş</span>
+                                        }
+                                        else if (a.Durum == "Yaklaşıyor")
+                                        {
+                                            <span class="badge bg-info text-dark">Yaklaşıyor</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Yapıldı</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    </div>
+</div>
+</div>

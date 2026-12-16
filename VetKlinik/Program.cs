@@ -63,6 +63,9 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Çalışırken yüklenen dosyaların (hayvan fotoğrafları) sunulması için
+app.UseStaticFiles();
+
 // Sayı ve tarih biçimleri her zaman Türkçe (ondalık ayracı virgül)
 var turkce = new CultureInfo("tr-TR");
 app.UseRequestLocalization(new RequestLocalizationOptions

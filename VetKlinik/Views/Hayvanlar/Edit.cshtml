@@ -1,0 +1,31 @@
+﻿@model VetKlinik.ViewModels.HayvanFormViewModel
+@{
+    ViewData["Title"] = "Hayvanı Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="h3 mb-4">Hayvanı Düzenle</h1>
+
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            @if (Model.AdminMi)
+            {
+                <div class="mb-3">
+                    <div class="fw-semibold">Hayvan sahibi</div>
+                    <div class="text-muted">@Model.SahipAdi</div>
+                </div>
+            }
+
+            <partial name="_Form" model="Model" />
+
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

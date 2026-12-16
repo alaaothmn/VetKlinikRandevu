@@ -6,6 +6,14 @@
     </div>
 }
 
+@if (TempData["Uyari"] is string uyariMesaji)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        @uyariMesaji
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
 @if (TempData["Hata"] is string hataMesaji)
 {
     <div class="alert alert-danger alert-dismissible fade show" role="alert">

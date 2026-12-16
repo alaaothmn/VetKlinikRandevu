@@ -1,0 +1,96 @@
+﻿@model VetKlinik.ViewModels.MusaitlikSayfaViewModel
+@{
+    ViewData["Title"] = "Müsaitlik Saatleri";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Müsaitlik Saatleri</h1>
+        <div class="text-muted">@Model.VeterinerAdSoyad</div>
+    </div>
+    @if (Model.YoneticiMi)
+    {
+        <a asp-controller="Veterinerler" asp-action="Index" class="btn btn-outline-secondary">Hekimlere Dön</a>
+    }
+</div>
+
+<div class="alert alert-info">
+    Klinik çalışma saatleri: <strong>@Model.KlinikSaatleri</strong>.
+    Aralıklar bu saatlerin içinde ve 15 dakikalık düzende (09:00, 09:15...) olmalıdır.
+    Hayvan sahipleri yalnızca bu aralıklara randevu alabilir.
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">Haftalık çalışma aralıkları</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var gun in Model.Gunler)
+                {
+                    <li class="list-group-item">
+                        <div class="row align-items-center">
+                            <div class="col-4 fw-semibold">@gun.GunAdi</div>
+                            <div class="col-8">
+                                @if (gun.Araliklar.Count == 0)
+                                {
+                                    <span class="text-muted">Çalışmıyor</span>
+                                }
+                                else
+                                {
+                                    foreach (var aralik in gun.Araliklar)
+                                    {
+                                        <form asp-action="Sil" asp-route-id="@aralik.Id" method="post" class="d-inline-block me-2 mb-1">
+                                            <span class="badge bg-success fs-6 fw-normal">
+                                                @aralik.Baslangic - @aralik.Bitis
+                                            </span>
+                                            <button type="submit" class="btn btn-sm btn-outline-danger py-0"
+                                                    aria-label="@gun.GunAdi @aralik.Baslangic - @aralik.Bitis aralığını sil">
+                                                Sil
+                                            </button>
+                                        </form>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header">Aralık ekle</div>
+            <div class="card-body">
+                <form asp-action="Ekle" asp-route-veterinerId="@Model.VeterinerId" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Form.Gun" class="form-label"></label>
+                        <select asp-for="Form.Gun" asp-items="Model.GunSecenekleri" class="form-select"></select>
+                        <span asp-validation-for="Form.Gun" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label asp-for="Form.BaslangicSaati" class="form-label"></label>
+                            <input asp-for="Form.BaslangicSaati" class="form-control" step="900" />
+                            <span asp-validation-for="Form.BaslangicSaati" class="text-danger"></span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label asp-for="Form.BitisSaati" class="form-label"></label>
+                            <input asp-for="Form.BitisSaati" class="form-control" step="900" />
+                            <span asp-validation-for="Form.BitisSaati" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Ekle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

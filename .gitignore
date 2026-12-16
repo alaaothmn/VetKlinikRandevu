@@ -432,3 +432,6 @@ FodyWeavers.xsd
 
 # Kullanıcı gizli bilgileri
 secrets.json
+
+# Yüklenen fotoğraflar
+**/wwwroot/uploads/
