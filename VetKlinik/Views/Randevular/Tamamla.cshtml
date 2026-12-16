@@ -1,0 +1,39 @@
+﻿@model VetKlinik.ViewModels.MuayeneNotuFormu
+@{
+    ViewData["Title"] = "Randevuyu Tamamla";
+}
+
+<h1 class="h3 mb-3">Randevuyu tamamla</h1>
+
+@if (Model.Randevu != null)
+{
+    <dl class="row">
+        <dt class="col-sm-3">Evcil Hayvan</dt>
+        <dd class="col-sm-9">@Model.Randevu.EvcilHayvanAdi (@Model.Randevu.SahipAdSoyad)</dd>
+        <dt class="col-sm-3">Hizmet</dt>
+        <dd class="col-sm-9">@Model.Randevu.HizmetAdi</dd>
+        <dt class="col-sm-3">Veteriner</dt>
+        <dd class="col-sm-9">@Model.Randevu.VeterinerAdSoyad</dd>
+        <dt class="col-sm-3">Tarih / Saat</dt>
+        <dd class="col-sm-9">@Model.Randevu.Baslangic.ToString("dd.MM.yyyy HH:mm")</dd>
+    </dl>
+}
+
+<form asp-action="Tamamla" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Not" class="form-label"></label>
+        <textarea asp-for="Not" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Not" class="text-danger"></span>
+        <div class="form-text">İsteğe bağlıdır, daha sonra da eklenebilir.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Tamamla</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

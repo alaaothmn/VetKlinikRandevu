@@ -1,0 +1,131 @@
+﻿@using VetKlinik.Models
+@model IEnumerable<VetKlinik.Dtos.RandevuDto>
+@{
+    ViewData["Title"] = "Randevular";
+    var uye = User.IsInRole(Roller.Uye);
+    var admin = User.IsInRole(Roller.Admin);
+    RandevuDurumu? secili = ViewBag.Durum as RandevuDurumu?;
+
+    string Rozet(RandevuDurumu d) => d switch
+    {
+        RandevuDurumu.Bekliyor => "text-bg-warning",
+        RandevuDurumu.Onaylandi => "text-bg-primary",
+        RandevuDurumu.Tamamlandi => "text-bg-success",
+        RandevuDurumu.Reddedildi => "text-bg-danger",
+        _ => "text-bg-secondary"
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@(uye ? "Randevularım" : "Randevular")</h1>
+    @if (uye)
+    {
+        <a asp-action="Al" class="btn btn-primary">Randevu Al</a>
+    }
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="durum" class="form-select">
+            <option value="">Tüm durumlar</option>
+            @foreach (var d in Enum.GetValues<RandevuDurumu>())
+            {
+                <option value="@d" selected="@(secili == d)">@d.Adi()</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Filtrele</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Gösterilecek randevu yok.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Tarih / Saat</th>
+                    <th>Evcil Hayvan</th>
+                    @if (!uye)
+                    {
+                        <th>Sahip</th>
+                    }
+                    <th>Hizmet</th>
+                    <th>Veteriner</th>
+                    <th>Süre</th>
+                    <th>Ücret</th>
+                    <th>Durum</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    // Veteriner, hayvanın aşı kayıtlarını yalnızca bu durumlarda görebilir (Admin her zaman)
+                    var asiGorunur = !uye && (admin
+                        || r.Durum == RandevuDurumu.Bekliyor
+                        || r.Durum == RandevuDurumu.Onaylandi
+                        || r.Durum == RandevuDurumu.Tamamlandi);
+
+                    <tr>
+                        <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@r.EvcilHayvanAdi</td>
+                        @if (!uye)
+                        {
+                            <td>@r.SahipAdSoyad</td>
+                        }
+                        <td>@r.HizmetAdi</td>
+                        <td>@r.VeterinerAdSoyad</td>
+                        <td>@r.SureDakika dk</td>
+                        <td>@r.Ucret.ToString("N2") ₺</td>
+                        <td><span class="badge @Rozet(r.Durum)">@r.DurumAdi</span></td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-secondary">Detay</a>
+
+                            @if (uye && (r.Durum == RandevuDurumu.Bekliyor || r.Durum == RandevuDurumu.Onaylandi)
+                                 && r.Baslangic > DateTime.Now)
+                            {
+                                <a asp-action="Iptal" asp-route-id="@r.Id" class="btn btn-sm btn-outline-danger">İptal</a>
+                            }
+
+                            @if (!uye)
+                            {
+                                @if (r.Durum == RandevuDurumu.Bekliyor)
+                                {
+                                    <form asp-action="Onayla" asp-route-id="@r.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                                    </form>
+                                    <form asp-action="Reddet" asp-route-id="@r.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Bu randevu reddedilsin mi?');">
+                                            Reddet
+                                        </button>
+                                    </form>
+                                }
+                                else if (r.Durum == RandevuDurumu.Onaylandi)
+                                {
+                                    <a asp-action="Tamamla" asp-route-id="@r.Id" class="btn btn-sm btn-primary">Tamamla</a>
+                                }
+                                else if (r.Durum == RandevuDurumu.Tamamlandi)
+                                {
+                                    <a asp-action="MuayeneNotu" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Muayene Notu</a>
+                                }
+
+                                @if (asiGorunur)
+                                {
+                                    <a asp-controller="Asilar" asp-action="Index" asp-route-hayvanId="@r.EvcilHayvanId"
+                                       class="btn btn-sm btn-outline-info">Aşı Kayıtları</a>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

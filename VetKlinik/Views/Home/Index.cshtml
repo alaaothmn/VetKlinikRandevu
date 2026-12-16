@@ -1,8 +1,97 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model VetKlinik.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var klinik = Model.Klinik;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="p-4 p-md-5 mb-4 bg-light rounded-3">
+    <h1 class="display-6 fw-bold">@(klinik?.Ad ?? "VetKlinik")</h1>
+    <p class="lead mb-4">
+        Evcil dostlarınızın sağlığı için online randevu alın, aşı takvimini ve muayene geçmişini takip edin.
+    </p>
+
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg me-2">Giriş Yap</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">Üye Ol</a>
+    }
+    else if (User.IsInRole(Roller.Uye))
+    {
+        <a asp-controller="Randevular" asp-action="Al" class="btn btn-primary btn-lg me-2">Randevu Al</a>
+        <a asp-controller="Randevular" asp-action="Index" class="btn btn-outline-primary btn-lg me-2">Randevularım</a>
+        <a asp-controller="Hayvanlar" asp-action="Index" class="btn btn-outline-secondary btn-lg">Hayvanlarım</a>
+    }
+    else if (User.IsInRole(Roller.Veteriner))
+    {
+        <a asp-controller="Randevular" asp-action="Index" class="btn btn-primary btn-lg me-2">Randevular</a>
+        <a asp-controller="Musaitlikler" asp-action="Index" class="btn btn-outline-primary btn-lg">Müsaitliklerim</a>
+    }
+    else if (User.IsInRole(Roller.Admin))
+    {
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-primary btn-lg me-2">Yönetim Paneli</a>
+        <a asp-controller="Randevular" asp-action="Index" class="btn btn-outline-primary btn-lg">Randevular</a>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header"><strong>Klinik Bilgileri</strong></div>
+            <div class="card-body">
+                @if (klinik == null)
+                {
+                    <p class="text-muted mb-0">Klinik bilgisi henüz girilmemiş.</p>
+                }
+                else
+                {
+                    <dl class="mb-0">
+                        <dt>Adres</dt>
+                        <dd>@klinik.Adres</dd>
+                        <dt>Telefon</dt>
+                        <dd><a href="tel:@klinik.Telefon">@klinik.Telefon</a></dd>
+                        <dt>Çalışma Saatleri</dt>
+                        <dd class="mb-0">@klinik.AcilisSaati.ToString("HH:mm") - @klinik.KapanisSaati.ToString("HH:mm")</dd>
+                    </dl>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header"><strong>Hizmetlerimiz</strong></div>
+            <div class="card-body">
+                @if (!Model.Hizmetler.Any())
+                {
+                    <p class="text-muted mb-0">Şu an listelenecek hizmet yok.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Hizmet</th>
+                                    <th>Açıklama</th>
+                                    <th class="text-nowrap">Süre</th>
+                                    <th class="text-nowrap text-end">Ücret</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var h in Model.Hizmetler)
+                                {
+                                    <tr>
+                                        <td>@h.Ad</td>
+                                        <td class="text-muted">@h.Aciklama</td>
+                                        <td class="text-nowrap">@h.SureDakika dk</td>
+                                        <td class="text-nowrap text-end">@h.Ucret.ToString("N2") ₺</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
 </div>

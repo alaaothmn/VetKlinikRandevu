@@ -1,0 +1,36 @@
+﻿@using VetKlinik.Models
+@model VetKlinik.Dtos.RandevuDto
+@{
+    ViewData["Title"] = "Randevu Detayı";
+    var uye = User.IsInRole(Roller.Uye);
+}
+
+<h1 class="h3 mb-3">Randevu detayı</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Evcil Hayvan</dt><dd class="col-sm-9">@Model.EvcilHayvanAdi</dd>
+    <dt class="col-sm-3">Sahip</dt><dd class="col-sm-9">@Model.SahipAdSoyad</dd>
+    <dt class="col-sm-3">Hizmet</dt><dd class="col-sm-9">@Model.HizmetAdi</dd>
+    <dt class="col-sm-3">Veteriner</dt><dd class="col-sm-9">@Model.VeterinerAdSoyad</dd>
+    <dt class="col-sm-3">Başlangıç</dt><dd class="col-sm-9">@Model.Baslangic.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Bitiş</dt><dd class="col-sm-9">@Model.Bitis.ToString("dd.MM.yyyy HH:mm") (@Model.SureDakika dk)</dd>
+    <dt class="col-sm-3">Ücret</dt><dd class="col-sm-9">@Model.Ucret.ToString("N2") ₺</dd>
+    <dt class="col-sm-3">Durum</dt><dd class="col-sm-9">@Model.DurumAdi</dd>
+    <dt class="col-sm-3">Muayene Notu</dt>
+    <dd class="col-sm-9">
+        @if (string.IsNullOrWhiteSpace(Model.MuayeneNotu))
+        {
+            <span class="text-muted">Henüz not girilmemiş.</span>
+        }
+        else
+        {
+            <div style="white-space: pre-wrap">@Model.MuayeneNotu</div>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Listeye dön</a>
+@if (!uye && Model.Durum == RandevuDurumu.Tamamlandi)
+{
+    <a asp-action="MuayeneNotu" asp-route-id="@Model.Id" class="btn btn-outline-primary">Notu Düzenle</a>
+}

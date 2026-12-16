@@ -1,0 +1,27 @@
+﻿@model VetKlinik.Dtos.RandevuDto
+@{
+    ViewData["Title"] = "Randevu İptali";
+}
+
+<h1 class="h3 mb-3">Randevuyu iptal et</h1>
+
+<div class="alert alert-warning">Bu randevuyu iptal etmek istediğinizden emin misiniz?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Evcil Hayvan</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvanAdi</dd>
+    <dt class="col-sm-3">Hizmet</dt>
+    <dd class="col-sm-9">@Model.HizmetAdi</dd>
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.VeterinerAdSoyad</dd>
+    <dt class="col-sm-3">Tarih / Saat</dt>
+    <dd class="col-sm-9">@Model.Baslangic.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.DurumAdi</dd>
+</dl>
+
+<form asp-action="Iptal" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Evet, iptal et</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
