@@ -1,0 +1,22 @@
+﻿@model VetKlinik.ViewModels.AsiFormViewModel
+@{
+    ViewData["Title"] = "Aşı Ekle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1 class="h3 mb-1">Aşı Ekle</h1>
+        <div class="text-muted mb-4">@Model.EvcilHayvanAdi</div>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" asp-route-hayvanId="@Model.EvcilHayvanId" class="btn btn-outline-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,102 @@
+﻿@model VetKlinik.ViewModels.AsiSayfaViewModel
+@{
+    var t = Model.Takvim;
+    ViewData["Title"] = $"{t.EvcilHayvanAdi} - Aşı Kayıtları";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Aşı Kayıtları</h1>
+        <div class="text-muted">@t.EvcilHayvanAdi (@t.Tur)</div>
+    </div>
+    <div>
+        @if (Model.YazabilirMi)
+        {
+            <a asp-action="Create" asp-route-hayvanId="@t.EvcilHayvanId" class="btn btn-primary">Aşı Ekle</a>
+        }
+        @if (Model.YoneticiMi)
+        {
+            <a asp-controller="Hayvanlar" asp-action="Details" asp-route-id="@t.EvcilHayvanId" class="btn btn-outline-secondary">Hayvana Dön</a>
+        }
+    </div>
+</div>
+
+@if (!Model.YazabilirMi)
+{
+    <div class="alert alert-secondary">
+        Bu hayvana aşı kaydı girebilmek için hayvanla onaylanmış veya tamamlanmış bir randevunuz olmalıdır.
+        Şu an yalnızca görüntüleyebilirsiniz.
+    </div>
+}
+
+@if (t.SiradakiAsi != null)
+{
+    <div class="alert alert-info">
+        <strong>Sıradaki aşı:</strong> @t.SiradakiAsi.AsiAdi &mdash;
+        @t.SiradakiAsi.SonrakiDozTarihi!.Value.ToString("dd.MM.yyyy")
+        (@t.SiradakiAsi.KalanGun gün kaldı)
+    </div>
+}
+
+@foreach (var g in t.Gecikmis)
+{
+    <div class="alert alert-danger">
+        <strong>Gecikmiş:</strong> @g.AsiAdi &mdash; son doz tarihi
+        @g.SonrakiDozTarihi!.Value.ToString("dd.MM.yyyy") (@(-g.KalanGun) gün geçti)
+    </div>
+}
+
+@if (t.Gecmis.Count == 0)
+{
+    <div class="alert alert-secondary">Bu hayvan için kayıtlı aşı yok.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Aşı</th>
+                    <th>Yapıldığı Tarih</th>
+                    <th>Sonraki Doz</th>
+                    <th>Durum</th>
+                    @if (Model.YazabilirMi)
+                    {
+                        <th></th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in t.Gecmis)
+                {
+                    <tr>
+                        <td>@a.AsiAdi</td>
+                        <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                        <td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+                        <td>
+                            @if (a.Durum == "Gecikmiş")
+                            {
+                                <span class="badge bg-danger">Gecikmiş</span>
+                            }
+                            else if (a.Durum == "Yaklaşıyor")
+                            {
+                                <span class="badge bg-info text-dark">Yaklaşıyor</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Yapıldı</span>
+                            }
+                        </td>
+                        @if (Model.YazabilirMi)
+                        {
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                                <a asp-action="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

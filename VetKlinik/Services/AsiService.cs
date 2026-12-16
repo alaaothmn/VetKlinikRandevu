@@ -6,7 +6,7 @@ using VetKlinik.Models;
 
 namespace VetKlinik.Services;
 
-public class AsiService : IAsiService
+public partial class AsiService : IAsiService
 {
     private const string DurumYapildi = "Yapıldı";
     private const string DurumYaklasiyor = "Yaklaşıyor";

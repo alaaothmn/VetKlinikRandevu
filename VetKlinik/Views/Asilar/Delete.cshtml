@@ -1,0 +1,32 @@
+﻿@model VetKlinik.Dtos.AsiKaydiDto
+@{
+    ViewData["Title"] = "Aşı Kaydını Sil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1 class="h3 mb-4">Aşı Kaydını Sil</h1>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h5">@Model.AsiAdi</h2>
+                <div class="text-muted">
+                    @Model.EvcilHayvanAdi &middot; Yapıldığı tarih: @Model.YapildigiTarih.ToString("dd.MM.yyyy")
+                    @if (Model.SonrakiDozTarihi.HasValue)
+                    {
+                        <span>&middot; Sonraki doz: @Model.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy")</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-danger">
+            Bu aşı kaydı kalıcı olarak silinecek. Bu işlem geri alınamaz.
+        </div>
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            <a asp-action="Index" asp-route-hayvanId="@Model.EvcilHayvanId" class="btn btn-outline-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>

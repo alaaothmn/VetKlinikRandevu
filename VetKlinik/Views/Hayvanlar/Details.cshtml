@@ -46,7 +46,13 @@
     </div>
 
     <div class="col-md-8">
-        <h2 class="h5">Aşı Takvimi</h2>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 mb-0">Aşı Takvimi</h2>
+            @if (User.IsInRole(Roller.Admin))
+            {
+                <a asp-controller="Asilar" asp-action="Index" asp-route-hayvanId="@Model.Id" class="btn btn-sm btn-outline-primary">Aşı Kayıtlarını Yönet</a>
+            }
+        </div>
 
         @if (Model.Takvim == null)
         {
