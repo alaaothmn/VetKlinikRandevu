@@ -8,6 +8,10 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">@Model.Ad</h1>
     <div>
+        @if (User.IsInRole(Roller.Uye))
+        {
+            <a asp-controller="Randevular" asp-action="Al" asp-route-hayvanId="@Model.Id" class="btn btn-primary">Randevu Al</a>
+        }
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a>
         <a asp-action="Index" class="btn btn-outline-secondary">Listeye Dön</a>
     </div>
@@ -128,5 +132,4 @@
             }
         }
     </div>
-</div>
 </div>

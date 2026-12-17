@@ -1,0 +1,153 @@
+@host = https://localhost:7217
+
+### 1) Girişler -------------------------------------------------------------
+
+# @name loginAdmin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "eposta": "b231210563@sakarya.edu.tr", "sifre": "sau" }
+
+###
+# @name loginUye
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "eposta": "uye@vetklinik.com", "sifre": "uye123" }
+
+###
+# @name loginVet
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "eposta": "veteriner@vetklinik.com", "sifre": "vet123" }
+
+### 2) Veterinerler (LINQ filtreleme) --------------------------------------
+
+### Tüm veterinerler
+GET {{host}}/api/veterinerler
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Ada göre filtre
+GET {{host}}/api/veterinerler?ad=Ay
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Uzmanlığa göre filtre (Veterinerler sayfasındaki bir uzmanlığın bir kısmını yazın)
+GET {{host}}/api/veterinerler?uzmanlik=Cer
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Hizmete göre filtre
+GET {{host}}/api/veterinerler?hizmetId=1
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Tek veteriner (200)
+GET {{host}}/api/veterinerler/1
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Olmayan veteriner (404)
+GET {{host}}/api/veterinerler/999
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Token yok (401)
+GET {{host}}/api/veterinerler
+
+### 3) Uygun saatler --------------------------------------------------------
+
+### 200
+GET {{host}}/api/uygun-saatler?hizmetId=1&tarih=2026-12-18
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### tarih eksik (400)
+GET {{host}}/api/uygun-saatler?hizmetId=1
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Olmayan hizmet (hata)
+GET {{host}}/api/uygun-saatler?hizmetId=999&tarih=2026-12-18
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### 4) Randevular ----------------------------------------------------------
+
+### Üyenin randevuları
+GET {{host}}/api/randevular
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Duruma göre filtre
+GET {{host}}/api/randevular?durum=Bekliyor
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Olmayan randevu (404)
+GET {{host}}/api/randevular/999
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Randevu oluştur (201). evcilHayvanId üyenin KENDİ hayvanının numarası olmalı
+# @name olustur
+POST {{host}}/api/randevular
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "evcilHayvanId": 1, "hizmetId": 1, "veterinerId": 1, "baslangic": "2026-12-18T10:00:00" }
+
+### Aynı saati tekrar iste (409 ya da 400, çakışma)
+POST {{host}}/api/randevular
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "evcilHayvanId": 1, "hizmetId": 1, "veterinerId": 1, "baslangic": "2026-12-18T10:00:00" }
+
+### Geçersiz gövde (400)
+POST {{host}}/api/randevular
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "evcilHayvanId": 0, "hizmetId": 0, "veterinerId": 0, "baslangic": "2026-12-18T10:00:00" }
+
+### Üye onaylamaya çalışır (403)
+POST {{host}}/api/randevular/{{olustur.response.body.$.id}}/onayla
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Veteriner onaylar (200)
+POST {{host}}/api/randevular/{{olustur.response.body.$.id}}/onayla
+Authorization: Bearer {{loginVet.response.body.$.accessToken}}
+
+### Veterinerin randevu listesi
+GET {{host}}/api/randevular
+Authorization: Bearer {{loginVet.response.body.$.accessToken}}
+
+### Üye iptal eder (200)
+POST {{host}}/api/randevular/{{olustur.response.body.$.id}}/iptal
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### 5) Aşı takvimi ---------------------------------------------------------
+
+### Üyenin kendi hayvanı (200). Numarayı kendi hayvanınıza göre değiştirin
+GET {{host}}/api/hayvanlar/1/asi-takvimi
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Olmayan ya da başkasına ait hayvan (404)
+GET {{host}}/api/hayvanlar/999/asi-takvimi
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### Admin her hayvanı görür (200)
+GET {{host}}/api/hayvanlar/1/asi-takvimi
+Authorization: Bearer {{loginAdmin.response.body.$.accessToken}}
+
+### 6) Rapor (yalnızca Admin) ----------------------------------------------
+
+### Admin (200)
+GET {{host}}/api/raporlar/hizmet-ozeti
+Authorization: Bearer {{loginAdmin.response.body.$.accessToken}}
+
+### Tarih aralığıyla
+GET {{host}}/api/raporlar/hizmet-ozeti?baslangic=2026-12-01&bitis=2026-12-31
+Authorization: Bearer {{loginAdmin.response.body.$.accessToken}}
+
+### Üye (403)
+GET {{host}}/api/raporlar/hizmet-ozeti
+Authorization: Bearer {{loginUye.response.body.$.accessToken}}
+
+### MCP ucu token'sız (401 beklenir)
+POST {{host}}/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/list" }
