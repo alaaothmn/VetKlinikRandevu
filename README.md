@@ -148,30 +148,17 @@ Randevu durumları: **Bekliyor → Onaylandı / Reddedildi → Tamamlandı**; ü
 
 ## Ekran Görüntüleri
 
-### Genel
+### Ana sayfa
 ![Ana sayfa](docs/img/01-ana-sayfa.png)
-![Giriş](docs/img/02-giris.png)
-![Kayıt](docs/img/03-kayit.png)
 
-### Admin
+### Admin: yönetim paneli
 ![Yönetim paneli](docs/img/04-yonetim-paneli.png)
-![Klinik](docs/img/05-klinik.png)
-![Hizmetler](docs/img/06-hizmetler.png)
-![Veterinerler](docs/img/07-veterinerler.png)
-![Randevular (admin)](docs/img/08-randevular-admin.png)
-![Raporlar (REST API ile)](docs/img/21-raporlar.png)
-![Raporlar: API isteği 200](docs/img/22-raporlar-api.png)
 
-### Veteriner
-![Müsaitlikler](docs/img/09-musaitlikler.png)
-![Randevu onay](docs/img/10-randevu-onay.png)
-![Muayene notu](docs/img/11-muayene-notu.png)
-
-### Üye
-![Hayvanlarım](docs/img/12-hayvanlarim.png)
-![Hayvan detay ve aşılar](docs/img/13-hayvan-detay.png)
+### Üye: randevu alma
 ![Randevu al](docs/img/14-randevu-al.png)
-![Randevularım](docs/img/15-randevularim.png)
+
+### Admin: raporlar (REST API ile veri çeker)
+![Raporlar](docs/img/21-raporlar.png)
 
 ## REST API
 
@@ -254,11 +241,9 @@ MCP ucu `https://localhost:7217/mcp` (Streamable HTTP) adresindedir ve Bearer to
 3. Ayarlar → Custom Headers: `Authorization: Bearer <token>` (token `POST /api/auth/login` ile alınır).
 4. Bağlanın, **Tools** sekmesinden araçları çalıştırın.
 
-![MCP bağlantı](docs/img/16-mcp-baglanti.png)
 ![MCP araç listesi](docs/img/17-mcp-araclar.png)
 ![MCP hayvanlarim](docs/img/18-mcp-hayvanlarim.png)
 ![MCP randevu_olustur](docs/img/19-mcp-randevu-olustur.png)
-![MCP çakışma hatası](docs/img/20-mcp-cakisma.png)
 
 ## Notlar
 
