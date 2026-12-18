@@ -10,7 +10,7 @@ using VetKlinik.Services;
 namespace VetKlinik.Controllers.Api;
 
 [Route("api/raporlar")]
-[Authorize(Roles = Roller.Admin)]
+[Authorize(AuthenticationSchemes = ApiSemalari.Bearer + "," + ApiSemalari.Cookie, Roles = Roller.Admin)]
 public class RaporlarApiController : ApiControllerBase
 {
     private readonly ApplicationDbContext _db;

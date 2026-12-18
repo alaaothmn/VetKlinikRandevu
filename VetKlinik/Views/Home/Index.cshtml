@@ -4,39 +4,63 @@
     var klinik = Model.Klinik;
 }
 
-<div class="p-4 p-md-5 mb-4 bg-light rounded-3">
-    <h1 class="display-6 fw-bold">@(klinik?.Ad ?? "VetKlinik")</h1>
+<section class="vk-hero mb-5">
+    <h1 class="display-5 mb-3">@(klinik?.Ad ?? "VetKlinik")</h1>
     <p class="lead mb-4">
-        Evcil dostlarınızın sağlığı için online randevu alın, aşı takvimini ve muayene geçmişini takip edin.
+        Evcil dostlarınızın sağlığı için online randevu alın, aşı takvimini ve muayene geçmişini tek yerden takip edin.
     </p>
 
     @if (User.Identity?.IsAuthenticated != true)
     {
-        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg me-2">Giriş Yap</a>
-        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">Üye Ol</a>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-light btn-lg me-2">Giriş Yap</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">Üye Ol</a>
     }
     else if (User.IsInRole(Roller.Uye))
     {
-        <a asp-controller="Randevular" asp-action="Al" class="btn btn-primary btn-lg me-2">Randevu Al</a>
-        <a asp-controller="Randevular" asp-action="Index" class="btn btn-outline-primary btn-lg me-2">Randevularım</a>
-        <a asp-controller="Hayvanlar" asp-action="Index" class="btn btn-outline-secondary btn-lg">Hayvanlarım</a>
+        <a asp-controller="Randevular" asp-action="Al" class="btn btn-light btn-lg me-2">Randevu Al</a>
+        <a asp-controller="Randevular" asp-action="Index" class="btn btn-outline-light btn-lg me-2">Randevularım</a>
+        <a asp-controller="Hayvanlar" asp-action="Index" class="btn btn-outline-light btn-lg">Hayvanlarım</a>
     }
     else if (User.IsInRole(Roller.Veteriner))
     {
-        <a asp-controller="Randevular" asp-action="Index" class="btn btn-primary btn-lg me-2">Randevular</a>
-        <a asp-controller="Musaitlikler" asp-action="Index" class="btn btn-outline-primary btn-lg">Müsaitliklerim</a>
+        <a asp-controller="Randevular" asp-action="Index" class="btn btn-light btn-lg me-2">Randevular</a>
+        <a asp-controller="Musaitlikler" asp-action="Index" class="btn btn-outline-light btn-lg">Müsaitliklerim</a>
     }
     else if (User.IsInRole(Roller.Admin))
     {
-        <a asp-controller="Admin" asp-action="Index" class="btn btn-primary btn-lg me-2">Yönetim Paneli</a>
-        <a asp-controller="Randevular" asp-action="Index" class="btn btn-outline-primary btn-lg">Randevular</a>
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-light btn-lg me-2">Yönetim Paneli</a>
+        <a asp-controller="Randevular" asp-action="Index" class="btn btn-outline-light btn-lg">Randevular</a>
     }
-</div>
+</section>
 
-<div class="row g-4">
+<section class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 vk-feature">
+            <div class="vk-icon">📅</div>
+            <h2 class="h5">Online Randevu</h2>
+            <p class="text-muted mb-0">Hekimin müsait saatlerini görün, size uygun saati saniyeler içinde seçin.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 vk-feature">
+            <div class="vk-icon">🩺</div>
+            <h2 class="h5">Uzman Hekimler</h2>
+            <p class="text-muted mb-0">Farklı uzmanlık alanlarına sahip veteriner hekimlerimizle yanınızdayız.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 vk-feature">
+            <div class="vk-icon">💉</div>
+            <h2 class="h5">Aşı Takibi</h2>
+            <p class="text-muted mb-0">Sıradaki ve geciken aşıları takvimde görün, hiçbir dozu kaçırmayın.</p>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4">
     <div class="col-lg-4">
         <div class="card h-100">
-            <div class="card-header"><strong>Klinik Bilgileri</strong></div>
+            <div class="card-header">Klinik Bilgileri</div>
             <div class="card-body">
                 @if (klinik == null)
                 {
@@ -44,54 +68,39 @@
                 }
                 else
                 {
-                    <dl class="mb-0">
-                        <dt>Adres</dt>
-                        <dd>@klinik.Adres</dd>
-                        <dt>Telefon</dt>
-                        <dd><a href="tel:@klinik.Telefon">@klinik.Telefon</a></dd>
-                        <dt>Çalışma Saatleri</dt>
-                        <dd class="mb-0">@klinik.AcilisSaati.ToString("HH:mm") - @klinik.KapanisSaati.ToString("HH:mm")</dd>
-                    </dl>
+                    <p class="mb-3"><strong>📍 Adres</strong><br />@klinik.Adres</p>
+                    <p class="mb-3"><strong>📞 Telefon</strong><br /><a href="tel:@klinik.Telefon">@klinik.Telefon</a></p>
+                    <p class="mb-0"><strong>🕘 Çalışma Saatleri</strong><br />@klinik.AcilisSaati.ToString("HH:mm") - @klinik.KapanisSaati.ToString("HH:mm")</p>
                 }
             </div>
         </div>
     </div>
 
     <div class="col-lg-8">
-        <div class="card h-100">
-            <div class="card-header"><strong>Hizmetlerimiz</strong></div>
-            <div class="card-body">
-                @if (!Model.Hizmetler.Any())
+        <h2 class="h4 mb-3">Hizmetlerimiz</h2>
+        @if (!Model.Hizmetler.Any())
+        {
+            <p class="text-muted">Şu an listelenecek hizmet yok.</p>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var h in Model.Hizmetler)
                 {
-                    <p class="text-muted mb-0">Şu an listelenecek hizmet yok.</p>
-                }
-                else
-                {
-                    <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Hizmet</th>
-                                    <th>Açıklama</th>
-                                    <th class="text-nowrap">Süre</th>
-                                    <th class="text-nowrap text-end">Ücret</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var h in Model.Hizmetler)
-                                {
-                                    <tr>
-                                        <td>@h.Ad</td>
-                                        <td class="text-muted">@h.Aciklama</td>
-                                        <td class="text-nowrap">@h.SureDakika dk</td>
-                                        <td class="text-nowrap text-end">@h.Ucret.ToString("N2") ₺</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
+                    <div class="col-sm-6">
+                        <div class="card h-100 vk-service-card">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="h6 mb-2">@h.Ad</h3>
+                                <p class="text-muted small flex-grow-1">@h.Aciklama</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge text-bg-light">⏱ @h.SureDakika dk</span>
+                                    <span class="vk-price">@h.Ucret.ToString("N2") ₺</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 }
             </div>
-        </div>
+        }
     </div>
-</div>
+</section>

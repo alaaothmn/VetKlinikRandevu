@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<h1 class="h3 mb-2">Hizmet Raporu</h1>
+<p class="text-muted">
+    Veriler REST API'den (<code>GET /api/raporlar/hizmet-ozeti</code>) çekilir.
+    Ciro yalnızca <strong>tamamlanan</strong> randevuların ücretlerinden hesaplanır.
+</p>
+
+<form id="filtre" class="row g-2 align-items-end mb-4">
+    <div class="col-auto">
+        <label class="form-label" for="baslangic">Başlangıç</label>
+        <input type="date" id="baslangic" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label" for="bitis">Bitiş</label>
+        <input type="date" id="bitis" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Raporu Getir</button>
+        <button type="button" id="temizle" class="btn btn-outline-secondary">Temizle</button>
+    </div>
+</form>
+
+<div id="hata" class="alert alert-danger d-none"></div>
+<div id="bos" class="alert alert-info d-none">Seçilen aralıkta randevu bulunmuyor.</div>
+
+<div id="ozet" class="row g-3 mb-4 d-none">
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small">Toplam Ciro</div>
+            <div class="h3 mb-0 text-primary" id="toplamCiro"></div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small">Toplam Randevu</div>
+            <div class="h3 mb-0" id="toplamRandevu"></div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small">Tamamlanan Randevu</div>
+            <div class="h3 mb-0" id="toplamTamamlanan"></div>
+        </div></div>
+    </div>
+</div>
+
+<div id="tabloAlani" class="table-responsive d-none">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Hizmet</th>
+                <th class="text-end">Toplam Randevu</th>
+                <th class="text-end">Tamamlanan</th>
+                <th class="text-end">Ciro</th>
+                <th style="width:30%">Ciro Payı</th>
+            </tr>
+        </thead>
+        <tbody id="satirlar"></tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var para = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' });
+
+            function getir() {
+                var parametreler = {};
+                if ($('#baslangic').val()) parametreler.baslangic = $('#baslangic').val();
+                if ($('#bitis').val()) parametreler.bitis = $('#bitis').val();
+
+                $('#hata, #bos, #ozet, #tabloAlani').addClass('d-none');
+
+                // REST API çağrısı (oturum çerezi otomatik gönderilir)
+                $.ajax({
+                    url: '/api/raporlar/hizmet-ozeti',
+                    method: 'GET',
+                    data: parametreler,
+                    dataType: 'json'
+                })
+                .done(function (rapor) {
+                    var satirlar = rapor.hizmetler || [];
+                    if (satirlar.length === 0) {
+                        $('#bos').removeClass('d-none');
+                        return;
+                    }
+
+                    var enBuyuk = Math.max.apply(null, satirlar.map(function (s) { return s.ciro; }));
+                    var toplamRandevu = 0, toplamTamamlanan = 0;
+                    var $govde = $('#satirlar').empty();
+
+                    satirlar.forEach(function (s) {
+                        toplamRandevu += s.toplamRandevu;
+                        toplamTamamlanan += s.tamamlananRandevu;
+                        var yuzde = enBuyuk > 0 ? Math.round(s.ciro / enBuyuk * 100) : 0;
+
+                        var $cubuk = $('<div class="progress-bar">').css('width', yuzde + '%');
+                        $govde.append(
+                            $('<tr>')
+                                .append($('<td>').text(s.hizmetAdi))
+                                .append($('<td class="text-end">').text(s.toplamRandevu))
+                                .append($('<td class="text-end">').text(s.tamamlananRandevu))
+                                .append($('<td class="text-end fw-bold">').text(para.format(s.ciro)))
+                                .append($('<td>').append($('<div class="progress">').append($cubuk)))
+                        );
+                    });
+
+                    $('#toplamCiro').text(para.format(rapor.toplamCiro));
+                    $('#toplamRandevu').text(toplamRandevu);
+                    $('#toplamTamamlanan').text(toplamTamamlanan);
+                    $('#ozet, #tabloAlani').removeClass('d-none');
+                })
+                .fail(function (xhr) {
+                    var mesaj = (xhr.responseJSON && (xhr.responseJSON.detail || xhr.responseJSON.title))
+                        || ('Rapor alınamadı (HTTP ' + xhr.status + ').');
+                    $('#hata').text(mesaj).removeClass('d-none');
+                });
+            }
+
+            $('#filtre').on('submit', function (e) { e.preventDefault(); getir(); });
+            $('#temizle').on('click', function () { $('#baslangic, #bitis').val(''); getir(); });
+
+            getir();
+        });
+    </script>
+}

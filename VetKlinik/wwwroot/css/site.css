@@ -1,31 +1,266 @@
+/* ===== VetKlinik teması: tek renk değişkenini değiştirerek tüm site rengi değişir ===== */
+:root {
+    --vk-primary: #0f766e;
+    --vk-primary-dark: #115e59;
+    --vk-primary-soft: #e6f4f1;
+    --vk-accent: #f59e0b;
+    --vk-bg: #f3f8f7;
+    --vk-muted: #64748b;
+    --vk-radius: .75rem;
+    --vk-shadow: 0 2px 12px rgba(15, 118, 110, .09);
+    /* Bootstrap'in birincil rengini temaya bağlar (rozetler, bg-primary, text-primary vb.) */
+    --bs-primary: #0f766e;
+    --bs-primary-rgb: 15, 118, 110;
+    --bs-link-color: #0f766e;
+    --bs-link-color-rgb: 15, 118, 110;
+    --bs-link-hover-color: #115e59;
+    --bs-link-hover-color-rgb: 17, 94, 89;
+    --bs-body-color: #1f2937;
+}
+
 html {
-  font-size: 14px;
+    font-size: 15px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--vk-bg);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    body > .container {
+        flex: 1 0 auto;
+    }
+
+main {
+    padding-top: .5rem;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h1, h2, h3, h4, h5, h6 {
+    color: var(--vk-primary-dark);
+    font-weight: 700;
+}
+
+/* ===== Menü ===== */
+.vk-navbar {
+    background: #fff;
+    border-bottom: 3px solid var(--vk-primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+}
+
+    .vk-navbar .navbar-brand {
+        font-weight: 800;
+        font-size: 1.3rem;
+        color: var(--vk-primary) !important;
+        letter-spacing: .3px;
+    }
+
+    .vk-navbar .nav-link {
+        color: #334155;
+        font-weight: 500;
+        border-radius: .5rem;
+        padding: .5rem .8rem;
+        margin: 0 .1rem;
+    }
+
+        .vk-navbar .nav-link:hover {
+            background: var(--vk-primary-soft);
+            color: var(--vk-primary-dark);
+        }
+
+        .vk-navbar .nav-link.active {
+            background: var(--vk-primary-soft);
+            color: var(--vk-primary-dark);
+            font-weight: 700;
+        }
+
+/* ===== Butonlar ===== */
+.btn {
+    border-radius: .5rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    --bs-btn-bg: #0f766e;
+    --bs-btn-border-color: #0f766e;
+    --bs-btn-hover-bg: #115e59;
+    --bs-btn-hover-border-color: #115e59;
+    --bs-btn-active-bg: #134e4a;
+    --bs-btn-active-border-color: #134e4a;
+    --bs-btn-disabled-bg: #0f766e;
+    --bs-btn-disabled-border-color: #0f766e;
+    --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #0f766e;
+    --bs-btn-border-color: #0f766e;
+    --bs-btn-hover-bg: #0f766e;
+    --bs-btn-hover-border-color: #0f766e;
+    --bs-btn-active-bg: #0f766e;
+    --bs-btn-active-border-color: #0f766e;
+    --bs-btn-disabled-color: #0f766e;
+    --bs-btn-disabled-border-color: #0f766e;
+    --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+/* ===== Formlar ===== */
+.form-label {
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    border-radius: .5rem;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #14b8a6;
+        box-shadow: 0 0 0 .2rem rgba(15, 118, 110, .18);
+    }
+
+.form-check-input:checked {
+    background-color: #0f766e;
+    border-color: #0f766e;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 .2rem rgba(15, 118, 110, .18);
+}
+
+/* ===== Kartlar, tablolar, uyarılar ===== */
+.card {
+    border: 0;
+    border-radius: var(--vk-radius);
+    box-shadow: var(--vk-shadow);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #e3eeec;
+    color: var(--vk-primary-dark);
+    font-weight: 600;
+}
+
+    .card-header:first-child {
+        border-radius: var(--vk-radius) var(--vk-radius) 0 0;
+    }
+
+.table-responsive {
+    background: #fff;
+    border-radius: var(--vk-radius);
+    box-shadow: var(--vk-shadow);
+    padding: .25rem .5rem;
+}
+
+.table > thead th {
+    background: var(--vk-primary-soft);
+    color: var(--vk-primary-dark);
+    font-weight: 600;
+    border-bottom: 0;
+    white-space: nowrap;
+}
+
+.table > :not(caption) > * > * {
+    padding-top: .7rem;
+    padding-bottom: .7rem;
+}
+
+.alert {
+    border: 0;
+    border-radius: var(--vk-radius);
+}
+
+.badge {
+    font-weight: 600;
+    padding: .45em .7em;
+}
+
+.text-danger {
+    font-size: .9rem;
+}
+
+/* ===== Ana sayfa ===== */
+.vk-hero {
+    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+    color: #fff;
+    border-radius: 1.25rem;
+    padding: 3rem 2rem;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, .25);
+}
+
+    .vk-hero h1 {
+        color: #fff;
+        font-weight: 800;
+    }
+
+    .vk-hero .lead {
+        color: rgba(255, 255, 255, .92);
+    }
+
+    .vk-hero .btn-light {
+        color: var(--vk-primary-dark);
+        font-weight: 600;
+    }
+
+.vk-feature {
+    text-align: center;
+    padding: 1.5rem 1rem;
+}
+
+    .vk-feature .vk-icon {
+        font-size: 2.4rem;
+        line-height: 1;
+        margin-bottom: .5rem;
+    }
+
+.vk-service-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+    .vk-service-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(15, 118, 110, .16);
+    }
+
+.vk-price {
+    font-weight: 700;
+    color: var(--vk-primary);
+    font-size: 1.1rem;
+}
+
+/* ===== Alt bilgi ===== */
+.footer {
+    flex-shrink: 0;
+    background: #fff;
+    border-top: 1px solid #dbe7e5;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    color: var(--vk-muted);
+    font-size: .9rem;
+}
+
+/* Alt bilgiyi her zaman sayfanın akışında en alta yerleştirir */
+html {
+    position: static !important;
+    min-height: 0 !important;
+}
+
+body {
+    margin-bottom: 0 !important;
+}
+
+.footer {
+    position: static !important;
+    width: auto !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
 }
